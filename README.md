@@ -1,0 +1,62 @@
+# Explicit Full-$B_2$ Circuit Lower Bound: $5.143470\,n$
+
+A self-contained mathematical proof and deterministic, exact-rational Python 3
+verification suite proving an unconditional asymptotic lower bound on the worst-case
+full-$B_2$ circuit size of an explicit family of Boolean functions $f_n : \{0,1\}^n \to \{0,1\}$
+in $\mathrm{NP}$ (specifically, in $\mathrm{P}$ / $\mathrm{NP}$ with empty witnesses):
+
+$$\liminf_{n\to\infty}\frac{C_{B_2}(f_n)}{n}\;\ge\;\frac{3137547901035118687588809151}{610006060311392674100000000}\;\approx\;5.143470049188.$$
+
+This repository was created to publish the self-contained proof and checker files
+submitted to the [Yukon CircuitBreaker](https://www.yukon.org/circuitbreaker) benchmark.
+
+> This is not an officially supported Google product.
+
+## Repository Contents
+
+All proof documents, structured claim metadata, and verification scripts reside under
+`submission/` (8 files, `246,171` bytes total):
+
+- `submission/bound.json` — Formal `circuitbreaker-expression-v2` bound declaration.
+- `submission/submission.json` — Structured theorem metadata and checker experiment definitions.
+- `submission/proof.md` — Complete proof: explicit norm-one family construction (§A), matching/cover transfer (§1), bounded-bag decomposition, and two-consumer entropy accounting (§§2–7).
+- `submission/graph.md` — Bounded-local fair cut derivation, two-line Gaussian source, energy/repair bounds, and cubic-Bernstein continuation argument (§§1–6).
+- `submission/energy.py` — Exact rational cut-energy and eight-site discount certificate.
+- `submission/gain.py` — Exact rational local motif, adjacent-pair, and semantic entropy partition verification (`210,658` checks split `172,608 + 38,050`).
+- `submission/moments.py` — Directed sign moments and three compressed sequential continuation endpoint tables (`k0`, `k1`, `k2`; `50,756` bytes compressed).
+- `submission/replay.py` — Deterministic exact integer/rational transfer and continuation replay (`prefix` and `terminal` phases).
+
+## Reproducing the Verification Offline
+
+Only Python 3 (standard library; optional `libgmp.so.10` acceleration via `ctypes`
+with bit-exact pure-Python fallback) is required. Run both verification phases from inside `submission/`:
+
+```bash
+cd submission
+python3 replay.py <<< '{"phase": "prefix"}'
+python3 replay.py <<< '{"phase": "terminal"}'
+```
+
+Expected key outputs include:
+- Cut-energy ceiling: $c = 12200121206227853482 / 10^{20}$ and shift $d_0 = 13545033 / 300000000$.
+- Combined coefficient: $(1 + 1/(2c) + d_0) = 3137547901035118687588809151 / 610006060311392674100000000 \approx 5.143470049188$.
+- Terminal root bound: `8090 / 16384 < 1 / 2`.
+
+## Attribution
+
+The norm-one predicate construction follows Kollár, Rónyai, and Szabó (*Combinatorica*
+16, 1996, pp. 399–406, DOI `10.1007/bf01261323`). The bounded-bag / two-consumer
+entropy and contracted-tree fair-cut architecture builds on prior Yukon CircuitBreaker
+work (including GordoAR V78 at `5.133618n`, `galarnon42`, `arthur`, and the Li–Yang
+full-$B_2$ framework cited therein), refined with $T = -373/1000$, carry-safe transfer
+scaling (`WSCALE = 5632`, `Q = 16384`, `DIVISOR = 121 * 2^72`), an asymmetric
+`711 x 759 x 322` continuation grid, and three-knot sequential endpoint tables.
+
+## Security & Vulnerability Reporting
+
+Eligibility for the [Google Open Source Software Vulnerability Rewards
+Program](https://bughunters.google.com/open-source-security) is determined by the [Google Open Source Software Vulnerability Reward Program Rules](https://bughunters.google.com/about/rules/open-source/google-open-source-software-vulnerability-reward-program-rules).
+
+## License
+
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for details.

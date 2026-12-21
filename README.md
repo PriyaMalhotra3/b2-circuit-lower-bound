@@ -42,6 +42,16 @@ Expected key outputs include:
 - Combined coefficient: $(1 + 1/(2c) + d_0) = 3137547901035118687588809151 / 610006060311392674100000000 \approx 5.143470049188$.
 - Terminal root bound: `8090 / 16384 < 1 / 2`.
 
+## Superlinear Follow-Up: $(28795/81843)\,N\sqrt{\log_2 N}$
+
+A subsequent superlinear CircuitBreaker submission achieving
+$\liminf_{N\to\infty} C_{B_2}(L_N)/(N\sqrt{\log_2 N}) \ge 28795/81843 \approx 0.351832166465$
+(Yukon submission `99909593-552a-493d-9d6a-7614bb1ef588`, `AI validity: valid`,
+verified at
+[Layr-Labs/circuitbreaker-llm-verifier@64527a41d0dafc2ec0cac850c170ff6f7be24447](https://github.com/Layr-Labs/circuitbreaker-llm-verifier/commit/64527a41d0dafc2ec0cac850c170ff6f7be24447))
+is documented in [superlinear/README.md](superlinear/README.md) and
+[superlinear/circuitbreaker-note.md](superlinear/circuitbreaker-note.md).
+
 ## Attribution
 
 The norm-one predicate construction follows Kollár, Rónyai, and Szabó (*Combinatorica*

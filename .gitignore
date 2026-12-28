@@ -1,0 +1,20 @@
+# Lean / Lake
+.lake/
+lake-packages/
+
+# LaTeX build output
+paper/build/
+paper/**/*.aux
+paper/**/*.bbl
+paper/**/*.blg
+paper/**/*.fdb_latexmk
+paper/**/*.fls
+paper/**/*.log
+paper/**/*.out
+paper/**/*.pdf
+paper/**/*.synctex.gz
+paper/**/*.toc
+
+# Python
+__pycache__/
+*.pyc

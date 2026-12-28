@@ -1,0 +1,98 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# The hygiene job runs on every change and does NOT compile any Lean code. It
+# checks for forbidden tokens outside Challenge.lean, the scope of
+# `warn.sorry = false`, the Challenge.lean checksums, and the pinned Lean and
+# Mathlib versions.
+#
+# Compiling all five packages may exceed the time and memory of a standard
+# hosted runner, so the full build only runs when started by hand
+# (Actions > lean-audit > Run workflow), ideally with the label of a larger
+# runner. To do the same locally, see lean/README.md or run:
+#
+#   cd lean/superlinear_lean && lake exe cache get && cd ..
+#   ./verify.sh
+name: lean-audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full_build:
+        description: Compile all packages and audit axioms
+        type: boolean
+        default: false
+      runner:
+        description: Runner label for the full build
+        type: string
+        default: ubuntu-latest
+      lean4checker:
+        description: Also replay all modules with leanchecker (needs about 70 GiB of RAM)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Hygiene checks
+        run: ./lean/verify.sh --hygiene-only
+
+  full-build:
+    if: github.event_name == 'workflow_dispatch' && inputs.full_build
+    needs: hygiene
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Install elan and the pinned toolchain
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        with:
+          lake-package-directory: lean/superlinear_lean
+          auto-config: false
+          build: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Fetch the Mathlib cache for the other packages
+        run: |
+          for pkg in geometry walks compression model_transfer; do
+            (cd "lean/${pkg}_lean" && lake exe cache get)
+          done
+      - name: Build and verify
+        env:
+          CHECKER: ${{ inputs.lean4checker }}
+        run: |
+          if [ "$CHECKER" = "true" ]; then
+            ./lean/verify.sh --with-lean4checker
+          else
+            ./lean/verify.sh
+          fi

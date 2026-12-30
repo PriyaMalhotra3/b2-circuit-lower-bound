@@ -12,7 +12,7 @@ circuit receives only the input, not the verifier's witness.
 | Directory | Result | Where to start |
 | --- | --- | --- |
 | [lean/](lean/) | Formal proof of the strict superlinear bound with coefficient $1/10$ | [Build and check](lean/README.md) or [follow the proof](lean/PROOF_GUIDE.md) |
-| [paper/](paper/) | Companion proof of the same theorem, with a theorem-to-Lean index | [Build the paper](paper/README.md) or [read the LaTeX source](paper/main.tex) |
+| [paper/](paper/) | Companion proof of the same theorem, with a theorem-to-Lean index | [Read the PDF](paper/main.pdf), [LaTeX source](paper/main.tex), or [build instructions](paper/README.md) |
 | [superlinear/](superlinear/) | Yukon CircuitBreaker follow-up, asymptotic coefficient $14911/42381$ | [Submission record and link to the full bundle](superlinear/README.md) |
 | [submission/](submission/) | Earlier $5.143470\,n$ bound for a different, norm-one predicate | [Mathematical proof](submission/proof.md) and [offline verification](#reproducing-the-verification-offline) |
 
@@ -24,6 +24,35 @@ numerical certificates for the larger Yukon coefficient. **The Lean theorem
 proves the rate, not the optimized coefficient.**
 
 > This is not an officially supported Google product.
+
+## How the superlinear Lean 4 proof works (TL;DR)
+
+The formal proof proves a lower bound of `(1/10) N sqrt(log_2 N)` gates for a
+single fixed language `Superlinear.L_NP` in NP (nondeterministic polynomial time),
+without needing to read the full 71-page [companion PDF](paper/main.pdf).
+
+1. **One universal NP language (`Superlinear.L_NP`).** Each input of length
+   $N$ splits into a $\lfloor\sqrt{N}\rfloor$-bit program prefix and an
+   $M = N - \lfloor\sqrt{N}\rfloor$-bit data string. `L_NP` accepts when there
+   is a witness of length at most $(N+2)^{500}$ accepted by the prefix program
+   within $(N+2)^{10000}$ steps. Fixing the prefix embeds different hard
+   problems inside the same language.
+2. **Prefix 1: geometry and walks force rigidity.** Under `ShiftTableTest`, the
+   `Geometry` and `Walks` packages build a bounded-degree `ComparisonFamily` of
+   graphs obeying a nonlinear Poincaré inequality in every non-positively curved
+   (`CAT(0)`) metric space.
+3. **Prefix 2: diagonalization via exact tensor compression.** Under
+   `Prog2Compiler` and the `T1` through `T5` model-transfer lemmas in
+   `ModelTransfer`, any circuit of size $O(N\sqrt{\log_2 N})$ for `L_NP`
+   transfers to an $n^{1+\nu}$-gate circuit for a diagonal language `diagH`.
+   The `Compression` package and a verified 16-register RAM (random access
+   machine) diagonalizer compress the resulting computation graph and force
+   $Z = 1 + Z \pmod 2$, a contradiction.
+4. **Small TCB (trusted computing base).** Only `Challenge.lean`, `Spec.lean`,
+   and `ModelTransfer/Circuits.lean` define the theorem statement. All 232
+   `.lean` files check with zero `sorry` placeholders outside `Challenge.lean`
+   and depend only on Lean's three standard axioms (`propext`,
+   `Classical.choice`, `Quot.sound`).
 
 ## Original full-$B_2$ circuit lower bound: $5.143470\,n$
 

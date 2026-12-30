@@ -12,6 +12,7 @@ paper/**/*.fls
 paper/**/*.log
 paper/**/*.out
 paper/**/*.pdf
+!paper/main.pdf
 paper/**/*.synctex.gz
 paper/**/*.toc
 

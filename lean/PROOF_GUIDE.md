@@ -6,8 +6,11 @@ proves
 
 $$\exists N_0\;\forall N\ge N_0,\qquad C_{B_2}(L_N)>\tfrac1{10}N\sqrt{\log_2 N}.$$
 
-This guide follows the dependencies of that theorem. The [paper](../paper/main.tex)
-gives the mathematics in reading order and an index of results. The numbered
+This guide follows the dependencies of that theorem. For a 5-minute conceptual
+walkthrough before reading Lean declarations, start with
+[OVERVIEW.md](../OVERVIEW.md). The companion paper
+([PDF](../paper/main.pdf), [LaTeX](../paper/main.tex)) gives the mathematics
+in reading order and an index of results. The numbered
 references such as “walks (12)” below are local to the corresponding part of
 the [Yukon proof](../superlinear/README.md), not global equation numbers in
 the companion paper. The proof of the $1/10$ bound does not require the

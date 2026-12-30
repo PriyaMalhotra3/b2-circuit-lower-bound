@@ -9,6 +9,15 @@ $$\frac{1}{10}\,N\sqrt{\log_2 N}$$
 gates. Each gate can compute any Boolean function of two earlier wires. The
 circuit receives only the input, not the verifier's witness.
 
+## Reading ladder
+
+| Depth | Where to start | Time |
+| --- | --- | --- |
+| **60 seconds** | [TL;DR below](#how-the-superlinear-lean-4-proof-works-tldr) | Four-step summary of the proof |
+| **5 minutes** | [OVERVIEW.md](OVERVIEW.md) | Conceptual walkthrough, quantifier order, TCB (trusted computing base) summary, and skeptic's FAQ |
+| **15 minutes (audit only)** | [What to trust and inspect](lean/README.md#what-to-trust-and-inspect) | Read the 3 TCB files and run `./lean/verify.sh` without reading the proof |
+| **Full depth** | [paper/main.pdf](paper/main.pdf) and [lean/PROOF_GUIDE.md](lean/PROOF_GUIDE.md) | 71-page mathematical proof with theorem-to-Lean index, and file-by-file Lean map |
+
 | Directory | Result | Where to start |
 | --- | --- | --- |
 | [lean/](lean/) | Formal proof of the strict superlinear bound with coefficient $1/10$ | [Build and check](lean/README.md) or [follow the proof](lean/PROOF_GUIDE.md) |
@@ -53,6 +62,11 @@ without needing to read the full 71-page [companion PDF](paper/main.pdf).
    `.lean` files check with zero `sorry` placeholders outside `Challenge.lean`
    and depend only on Lean's three standard axioms (`propext`,
    `Classical.choice`, `Quot.sound`).
+
+For a fuller plain-English walkthrough (including why `L_NP` avoids SAT
+(Boolean satisfiability) reduction overhead, why the quantifier order is valid,
+and a skeptic's FAQ on the 619k-line Lean proof), read
+[OVERVIEW.md](OVERVIEW.md).
 
 ## Original full-$B_2$ circuit lower bound: $5.143470\,n$
 

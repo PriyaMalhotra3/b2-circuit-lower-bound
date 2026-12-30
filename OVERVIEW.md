@@ -1,8 +1,7 @@
 # How the superlinear circuit lower bound works
 
-This is a 5-minute conceptual walkthrough of the Lean 4 proof in this
-repository. It sits between the 60-second summary in
-[README.md](README.md#how-the-superlinear-lean-4-proof-works-tldr) and the
+This is a short conceptual overview of the Lean 4 proof in this repository. It
+sits between the brief summary in [README.md](README.md#proof-summary) and the
 71-page mathematical proof in [paper/main.pdf](paper/main.pdf). For a
 declaration-by-declaration map of the formal proof, see
 [lean/PROOF_GUIDE.md](lean/PROOF_GUIDE.md); for build and replay commands, see
@@ -186,7 +185,7 @@ sufficiently large $N$, this contradicts the diagonalization lower bound.
 
 ---
 
-## 5. Questions skeptical readers usually ask
+## 5. Common questions
 
 **Why is the Lean proof 619,581 lines long, and why is `CompressionBridge` 342,835 lines?**  
 In prose, the diagonalization step says that a RAM executes graph contraction

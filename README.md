@@ -9,14 +9,14 @@ $$\frac{1}{10}\,N\sqrt{\log_2 N}$$
 gates. Each gate can compute any Boolean function of two earlier wires. The
 circuit receives only the input, not the verifier's witness.
 
-## Reading ladder
+## Reading guide
 
-| Depth | Where to start | Time |
+| Level | Document | Contents |
 | --- | --- | --- |
-| **60 seconds** | [TL;DR below](#how-the-superlinear-lean-4-proof-works-tldr) | Four-step summary of the proof |
-| **5 minutes** | [OVERVIEW.md](OVERVIEW.md) | Conceptual walkthrough, quantifier order, TCB (trusted computing base) summary, and skeptic's FAQ |
-| **15 minutes (audit only)** | [What to trust and inspect](lean/README.md#what-to-trust-and-inspect) | Read the 3 TCB files and run `./lean/verify.sh` without reading the proof |
-| **Full depth** | [paper/main.pdf](paper/main.pdf) and [lean/PROOF_GUIDE.md](lean/PROOF_GUIDE.md) | 71-page mathematical proof with theorem-to-Lean index, and file-by-file Lean map |
+| **Summary** | [Proof summary below](#proof-summary) | Four-point outline of the contradiction |
+| **Overview** | [OVERVIEW.md](OVERVIEW.md) | Conceptual walkthrough, quantifier order, TCB (trusted computing base) summary, and common questions |
+| **Specification audit** | [What to trust and inspect](lean/README.md#what-to-trust-and-inspect) | The three TCB files (`Circuits.lean`, `Spec.lean`, `Challenge.lean`) and `./lean/verify.sh` |
+| **Full proof** | [paper/main.pdf](paper/main.pdf) and [lean/PROOF_GUIDE.md](lean/PROOF_GUIDE.md) | 71-page mathematical manuscript with declaration index, and Lean dependency guide |
 
 | Directory | Result | Where to start |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ proves the rate, not the optimized coefficient.**
 
 > This is not an officially supported Google product.
 
-## How the superlinear Lean 4 proof works (TL;DR)
+## Proof summary
 
 The formal proof proves a lower bound of `(1/10) N sqrt(log_2 N)` gates for a
 single fixed language `Superlinear.L_NP` in NP (nondeterministic polynomial time),
@@ -63,9 +63,9 @@ without needing to read the full 71-page [companion PDF](paper/main.pdf).
    and depend only on Lean's three standard axioms (`propext`,
    `Classical.choice`, `Quot.sound`).
 
-For a fuller plain-English walkthrough (including why `L_NP` avoids SAT
-(Boolean satisfiability) reduction overhead, why the quantifier order is valid,
-and a skeptic's FAQ on the 619k-line Lean proof), read
+For a fuller conceptual overview (including why `L_NP` avoids SAT (Boolean
+satisfiability) reduction overhead, why the quantifier order is valid, and
+common questions about the 619k-line Lean formalization), see
 [OVERVIEW.md](OVERVIEW.md).
 
 ## Earlier Yukon CircuitBreaker submissions

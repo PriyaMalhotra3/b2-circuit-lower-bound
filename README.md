@@ -16,7 +16,7 @@ circuit receives only the input, not the verifier's witness.
 | **Summary** | [Proof summary below](#proof-summary) | Four-point outline of the contradiction |
 | **Overview** | [OVERVIEW.md](OVERVIEW.md) | Conceptual walkthrough, quantifier order, TCB (trusted computing base) summary, and common questions |
 | **Specification audit** | [TCB walkthrough](lean/TCB_WALKTHROUGH.md) and [verification guide](lean/README.md#what-to-trust-and-inspect) | Line-by-line guide to the ~300-line specification (`FinalTheorem.lean`, `Circuits.lean`, `Spec.lean`) and `./lean/verify.sh` |
-| **Full proof** | [paper/main.pdf](paper/main.pdf) and [lean/PROOF_GUIDE.md](lean/PROOF_GUIDE.md) | 71-page mathematical manuscript with declaration index, and Lean dependency guide |
+| **Full proof** | [paper/main.pdf](paper/main.pdf) and [lean/PROOF_GUIDE.md](lean/PROOF_GUIDE.md) | 72-page mathematical manuscript with declaration index, and Lean dependency guide |
 
 | Directory | Result | Where to start |
 | --- | --- | --- |
@@ -32,13 +32,26 @@ statement files. The proof uses a degree-four walk directly, without the
 numerical certificates for the larger Yukon coefficient. **The Lean theorem
 proves the rate, not the optimized coefficient.**
 
+For how this verified $\mathrm{NP}$ bound ($\frac{1}{10}\,N\sqrt{\log_2 N}$ at
+every large $N$) compares to contemporaneous late-2026 superlinear circuit
+lower bounds (OpenAI's November 2026 Element Distinctness corollary in
+$\mathrm{P}$ (deterministic polynomial time) and uniform $\mathrm{AC}^0$
+(constant-depth, polynomial-size unbounded fan-in circuits) with existential
+$\Omega(n(\log n)^\sigma)$, and the December 2026 paper *A Simpler
+Superlinear Circuit Lower Bound for Linear Space* giving a shorter direct
+diagonalization in linear space ($\mathrm{SPACE}[O(n)]$) and alternating
+linear time ($\mathrm{ATIME}[O(n)]$) up to exponent
+$\log_2(20/19) \approx 0.074$), see
+[OVERVIEW.md](OVERVIEW.md#5-common-questions) and Section 1 of
+[paper/main.pdf](paper/main.pdf).
+
 > This is not an officially supported Google product.
 
 ## Proof summary
 
 The formal proof proves a lower bound of `(1/10) N sqrt(log_2 N)` gates for a
 single fixed language `Superlinear.L_NP` in NP (nondeterministic polynomial time),
-without needing to read the full 71-page [companion PDF](paper/main.pdf).
+without needing to read the full 72-page [companion PDF](paper/main.pdf).
 
 1. **One universal NP language (`Superlinear.L_NP`).** Each input of length
    $N$ splits into a $\lfloor\sqrt{N}\rfloor$-bit program prefix and an

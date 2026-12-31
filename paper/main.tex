@@ -144,6 +144,38 @@ certificates are not premises of Theorem~\ref{intro:main}. Where we mention
 numbers from the geometry, walks or compression notes, they identify the
 corresponding steps of that argument, not dependencies on the notes.
 
+\par\noindent\textbf{Relation to contemporaneous work.}
+Contemporaneous late-2026 preprints establish complementary superlinear
+Boolean-circuit lower bounds via different trade-offs between complexity
+class, asymptotic rate, proof length, and formal verification.
+OpenAI's November~2026 \texttt{openai/math} preprints
+\emph{The matrix multiplication exponent is nine fourths} and
+\emph{Euclidean geometry in the asymptotic spectrum of tensors} establish a
+tensor-network list-distinctness volume lower bound (Theorem~2.2) using
+related $\mathrm{CAT}(0)$ (Cartan, Alexandrov, and Toponogov non-positive
+curvature) geometric methods; external researchers observed that embedding
+fan-in-two Boolean circuits into that network model yields an
+$\Omega(n(\log n)^{\sigma})$ lower bound (for some existential $\sigma>0$)
+for Element Distinctness, a natural problem inside $\mathrm{P}$
+(deterministic polynomial time) and uniform $\mathrm{AC}^0$
+(constant-depth, polynomial-size unbounded fan-in circuits), with OpenAI's
+original Lean formalization covering the division-free algebraic core and
+community follow-ups formalizing the Boolean corollary.
+Separately, the December~2026 manuscript
+\emph{A Simpler Superlinear Circuit Lower Bound for Linear Space} bypasses
+asymptotic spectra to give a substantially shorter direct distributed
+diagonalization proof of an $\Omega(n(\log n)^{\gamma})$ lower bound
+($\gamma = 1/88$, sharpened to every $\gamma < \log_2(20/19) \approx 0.074$)
+for explicit languages in linear space ($\mathrm{SPACE}[O(n)]$) and
+alternating linear time ($\mathrm{ATIME}[O(n)]$), presented as an informal
+draft.
+By contrast, this repository targets one fixed universal verifier language
+in $\mathrm{NP}$ at every sufficiently large integer input length $N$,
+achieves the larger explicit exponent $1/2$
+($C_{\B}(L_N) > \tfrac{1}{10}N\sqrt{\log_2 N}$), and provides an end-to-end,
+zero-\texttt{sorry} Lean~4 formalization of the Boolean circuit statement
+itself against a small three-file trusted computing base.
+
 \section{Circuit model and bounded verifier}\label{model}
 \subsection{Circuits and restrictions}
 A circuit with $N$ inputs and $s$ gates has wires numbered $0$ through

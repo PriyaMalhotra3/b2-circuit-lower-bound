@@ -4,7 +4,7 @@ Read the pre-rendered [main.pdf](main.pdf) or inspect [the LaTeX source](main.te
 which explains the $1/10$ theorem proved in [Lean 4](../lean/README.md). Its
 appendix pairs the numbered mathematical statements with source files and
 declarations. The paths in the appendix are relative to [lean/](../lean/), not
-to this directory. For a short conceptual overview before reading the 71-page manuscript, start
+to this directory. For a short conceptual overview before reading the 72-page manuscript, start
 with [OVERVIEW.md](../OVERVIEW.md).
 
 ## Build

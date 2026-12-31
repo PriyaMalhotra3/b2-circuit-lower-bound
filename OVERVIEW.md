@@ -2,7 +2,7 @@
 
 This is a short conceptual overview of the Lean 4 proof in this repository. It
 sits between the brief summary in [README.md](README.md#proof-summary) and the
-71-page mathematical proof in [paper/main.pdf](paper/main.pdf). For a
+72-page mathematical proof in [paper/main.pdf](paper/main.pdf). For a
 declaration-by-declaration map of the formal proof, see
 [lean/PROOF_GUIDE.md](lean/PROOF_GUIDE.md); for build and replay commands, see
 [lean/README.md](lean/README.md).
@@ -213,6 +213,12 @@ Because the bound is superlinear ($\Omega(N\sqrt{\log_2 N})$), not
 superpolynomial, and the proof argues by non-uniform two-restriction
 contradiction and diagonalization rather than a large constructive property of
 truth tables.
+
+**How does this compare to OpenAI's November 2026 preprint and the December 2026 linear-space paper?**  
+Three late-2026 results occupy different points on a trade-off between complexity class, asymptotic rate, proof simplicity, and formal verification:
+- **OpenAI's November 2026 `openai/math` preprints** (*The matrix multiplication exponent is nine fourths* and *Euclidean geometry in the asymptotic spectrum of tensors*) prove a list-distinctness tensor-network volume bound (Theorem 2.2) using related CAT(0) geometric machinery. External researchers noted that embedding fan-in-two Boolean circuits yields an $\Omega(n(\log n)^\sigma)$ lower bound (for some existential $\sigma > 0$) for Element Distinctness, a natural problem in $\mathrm{P}$ (deterministic polynomial time) and uniform $\mathrm{AC}^0$ (constant-depth, polynomial-size unbounded fan-in circuits), though OpenAI's original Lean formalization covered only the division-free algebraic core rather than the full Boolean corollary.
+- **The December 2026 paper *A Simpler Superlinear Circuit Lower Bound for Linear Space*** drops asymptotic spectra for a much shorter, human-readable direct diagonalization proof, achieving $\Omega(n(\log n)^\gamma)$ ($\gamma = 1/88$, sharpened to $\gamma < \log_2(20/19) \approx 0.074$) in linear space ($\mathrm{SPACE}[O(n)]$) and alternating linear time ($\mathrm{ATIME}[O(n)]$) as an informal draft.
+- **This repository** proves a stronger asymptotic rate ($\frac{1}{10} N \sqrt{\log_2 N}$, exponent $1/2$) for one fixed explicit language in $\mathrm{NP}$ at every sufficiently large integer input length $N$, with an end-to-end, zero-`sorry` Lean 4 formalization of the Boolean circuit lower bound itself against a ~300-line TCB.
 
 ### Where to go next
 

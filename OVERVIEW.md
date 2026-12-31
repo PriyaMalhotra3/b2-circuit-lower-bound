@@ -49,16 +49,19 @@ check what was proved; you only need to inspect the TCB (trusted computing
 base): the kernel that checks the proof plus the small specification files
 that state the theorem.
 
-Here, the specification consists of three files:
+Here, the specification consists of three files. For a line-by-line guide to
+these ~300 lines that translates the Lean syntax into plain math (no Lean
+fluency needed), see [lean/TCB_WALKTHROUGH.md](lean/TCB_WALKTHROUGH.md).
 
 | File | What to check |
 | --- | --- |
-| [lean/model_transfer_lean/ModelTransfer/Circuits.lean](lean/model_transfer_lean/ModelTransfer/Circuits.lean) | Standard full-$B_2$ circuit definition (`B2Gate`, `B2Circuit`, `evalWire`, `eval`). Every gate counts; no free output negation or constant wire. |
+| [lean/superlinear_lean/Superlinear/FinalTheorem.lean#L39-L50](lean/superlinear_lean/Superlinear/FinalTheorem.lean#L39-L50) | Headline theorem statement (also matched against the frozen lockfile [lean/superlinear_lean/Challenge.lean#L50-L55](lean/superlinear_lean/Challenge.lean#L50-L55)): quantifiers, strict inequality, gate count, and $\log_2$. |
+| [lean/model_transfer_lean/ModelTransfer/Circuits.lean#L52-L87](lean/model_transfer_lean/ModelTransfer/Circuits.lean#L52-L87) | Standard full-$B_2$ circuit definition (`B2Gate`, `B2Circuit`, `evalWire`, `eval`; only lines 52-87 enter the TCB). Every gate counts; no free output negation or constant wire. |
 | [lean/superlinear_lean/Superlinear/Spec.lean](lean/superlinear_lean/Superlinear/Spec.lean) | Explicit deterministic three-tape verifier defining `L_NP`: witness length $\le (N+2)^{500}$, transition budget $\le (N+2)^{10000}$. |
-| [lean/superlinear_lean/Challenge.lean](lean/superlinear_lean/Challenge.lean) | Exact statement prototype matched against [lean/superlinear_lean/Superlinear/FinalTheorem.lean](lean/superlinear_lean/Superlinear/FinalTheorem.lean): quantifiers, strict inequality, gate count, and $\log_2$. |
 
-The remaining 229 `.lean` files contain zero `sorry` placeholders (the
-unimported `Challenge.lean` files hold statement prototypes only), introduce
+The remaining 229 `.lean` files contain zero `sorry` placeholders (each
+package's separate `Challenge.lean` file is a frozen lockfile checked by
+`./lean/verify.sh` and never imported by the proof), introduce
 no custom axioms, and are checked mechanically by Lean 4's kernel (see
 [lean/README.md#what-to-trust-and-inspect](lean/README.md#what-to-trust-and-inspect)
 for `./lean/verify.sh` and `leanchecker`). The headline theorem depends only

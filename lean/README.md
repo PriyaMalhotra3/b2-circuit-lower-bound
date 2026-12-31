@@ -117,13 +117,15 @@ minimum requirements.
 
 Separate the **specification** from the **proof**. The TCB (trusted computing
 base) includes Lean's kernel and the environment running it. To assess whether
-the statement means the intended thing, inspect these files:
+the statement means the intended thing, inspect these files. For a
+line-by-line guide to these files that does not require Lean fluency, see
+[TCB_WALKTHROUGH.md](TCB_WALKTHROUGH.md).
 
 | Read | Check |
 | --- | --- |
 | [Challenge.lean](superlinear_lean/Challenge.lean) | Exact quantifiers, strict inequality, gate count and base-two logarithm. |
 | [Spec.lean](superlinear_lean/Superlinear/Spec.lean) | `L_NP`, program parser and `runVM`: three tapes, witness bound $(N+2)^{500}$, transition limit $(N+2)^{10000}$. |
-| [Circuits.lean](model_transfer_lean/ModelTransfer/Circuits.lean) | `B2Gate`, `B2Circuit`, `evalWire` and `eval`. No free output negation or constant output wire. |
+| [Circuits.lean#L52-L87](model_transfer_lean/ModelTransfer/Circuits.lean#L52-L87) | `B2Gate`, `B2Circuit`, `evalWire` and `eval`. No free output negation or constant output wire. |
 | [Interfaces.lean](superlinear_lean/Superlinear/Interfaces.lean) | The intermediate contracts used by the conditional assembly, not assumptions of the final theorem. |
 
 Each package has a separate `Challenge.lean` containing proposed statements

@@ -15,12 +15,12 @@ circuit receives only the input, not the verifier's witness.
 | --- | --- | --- |
 | **Summary** | [Proof summary below](#proof-summary) | Four-point outline of the contradiction |
 | **Overview** | [OVERVIEW.md](OVERVIEW.md) | Conceptual walkthrough, quantifier order, TCB (trusted computing base) summary, and common questions |
-| **Specification audit** | [What to trust and inspect](lean/README.md#what-to-trust-and-inspect) | The three TCB files (`Circuits.lean`, `Spec.lean`, `Challenge.lean`) and `./lean/verify.sh` |
+| **Specification audit** | [TCB walkthrough](lean/TCB_WALKTHROUGH.md) and [verification guide](lean/README.md#what-to-trust-and-inspect) | Line-by-line guide to the ~300-line specification (`FinalTheorem.lean`, `Circuits.lean`, `Spec.lean`) and `./lean/verify.sh` |
 | **Full proof** | [paper/main.pdf](paper/main.pdf) and [lean/PROOF_GUIDE.md](lean/PROOF_GUIDE.md) | 71-page mathematical manuscript with declaration index, and Lean dependency guide |
 
 | Directory | Result | Where to start |
 | --- | --- | --- |
-| [lean/](lean/) | Formal proof of the strict superlinear bound with coefficient $1/10$ | [Build and check](lean/README.md) or [follow the proof](lean/PROOF_GUIDE.md) |
+| [lean/](lean/) | Formal proof of the strict superlinear bound with coefficient $1/10$ | [Audit the TCB](lean/TCB_WALKTHROUGH.md), [build and check](lean/README.md), or [follow the proof](lean/PROOF_GUIDE.md) |
 | [paper/](paper/) | Companion proof of the same theorem, with a theorem-to-Lean index | [Read the PDF](paper/main.pdf), [LaTeX source](paper/main.tex), or [build instructions](paper/README.md) |
 | [superlinear/](superlinear/) | Yukon CircuitBreaker follow-up, asymptotic coefficient $14911/42381$ | [Submission record and link to the full bundle](superlinear/README.md) |
 | [submission/](submission/) | Earlier $5.143470\,n$ bound for a different, norm-one predicate | [Mathematical proof](submission/proof.md) and [earlier Yukon submissions](#earlier-yukon-circuitbreaker-submissions) |
